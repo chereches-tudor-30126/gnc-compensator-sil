@@ -1,0 +1,85 @@
+name: C++20 CI
+
+on:
+  push:
+    branches:
+      - main
+      - "chore/**"
+      - "feat/**"
+      - "docs/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  linux-build-and-test:
+    name: Linux (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: GCC Release
+            cc: gcc
+            cxx: g++
+            build_type: Release
+            sanitizers: "OFF"
+          - name: Clang Debug + Sanitizers
+            cc: clang
+            cxx: clang++
+            build_type: Debug
+            sanitizers: "ON"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache FetchContent dependencies
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-${{ matrix.cc }}-deps-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ matrix.cc }}-deps-
+
+      - name: Configure CMake
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: |
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+            -DGNC_WARNINGS_AS_ERRORS=ON \
+            -DGNC_ENABLE_SANITIZERS=${{ matrix.sanitizers }}
+
+      - name: Build
+        run: cmake --build build -j
+
+      - name: Run CTest
+        run: ctest --test-dir build --output-on-failure
+
+  windows-msvc-build-and-test:
+    name: Windows (MSVC Release)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache FetchContent dependencies
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-msvc-deps-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-msvc-deps-
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -DGNC_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build --config Release -j
+
+      - name: Run CTest
+        run: ctest --test-dir build -C Release --output-on-failure
