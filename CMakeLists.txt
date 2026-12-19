@@ -121,6 +121,8 @@ if(GNC_BUILD_TESTS)
         cpp/tests/test_types.cpp
         cpp/tests/test_state_space.cpp
         cpp/tests/test_hankel.cpp
+        cpp/tests/test_nyquist_delay.cpp
+        cpp/tests/test_nichols.cpp
     )
 
     target_link_libraries(
