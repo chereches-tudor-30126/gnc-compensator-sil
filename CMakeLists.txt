@@ -123,6 +123,7 @@ if(GNC_BUILD_TESTS)
         cpp/tests/test_hankel.cpp
         cpp/tests/test_nyquist_delay.cpp
         cpp/tests/test_nichols.cpp
+        cpp/tests/test_lead_lag.cpp
     )
 
     target_link_libraries(
