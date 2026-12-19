@@ -119,6 +119,8 @@ if(GNC_BUILD_TESTS)
     add_executable(
         gnc_unit_tests
         cpp/tests/test_types.cpp
+        cpp/tests/test_state_space.cpp
+        cpp/tests/test_hankel.cpp
     )
 
     target_link_libraries(
