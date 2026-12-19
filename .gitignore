@@ -1,0 +1,48 @@
+# Internal planning documents (not for public repo)
+PLAN_GNC_COMPENSATOR_SIL.md
+plan_de_arhitectur_i_execu_ie_gnc_compensator_sil.md
+
+# Build directories & CMake artifacts
+build/
+cmake-build-*/
+out/
+CMakeUserPresets.json
+compile_commands.json
+
+# Compiled binaries & object files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Testing & coverage
+Testing/
+*.gcda
+*.gcno
+*.gcov
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# MATLAB & Simulink temporary/autosave files
+*.asv
+*.autosave
+slprj/
+*.slxc
+*.mex*
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
