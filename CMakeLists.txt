@@ -98,6 +98,17 @@ endif()
 target_link_libraries(gnc_core INTERFACE Eigen3::Eigen)
 
 # ------------------------------------------------------------------------------
+# CLI Benchmark Executable (sil_benchmark)
+# ------------------------------------------------------------------------------
+add_executable(sil_benchmark cpp/src/main_sil_demo.cpp)
+target_link_libraries(
+    sil_benchmark
+    PRIVATE
+        gnc::core
+        gnc_project_options
+)
+
+# ------------------------------------------------------------------------------
 # Unit Tests (GoogleTest + CTest)
 # ------------------------------------------------------------------------------
 if(GNC_BUILD_TESTS)
@@ -124,6 +135,7 @@ if(GNC_BUILD_TESTS)
         cpp/tests/test_nyquist_delay.cpp
         cpp/tests/test_nichols.cpp
         cpp/tests/test_lead_lag.cpp
+        cpp/tests/test_hybrid_sil.cpp
     )
 
     target_link_libraries(
